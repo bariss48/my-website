@@ -4,7 +4,6 @@ import Section from "@/components/Section";
 import Timeline from "@/components/Timeline";
 import {
   ArrowUpRightIcon,
-  DocumentIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
@@ -20,9 +19,6 @@ import {
   referencesNote,
   skills,
 } from "@/lib/content";
-
-// Set by the deploy workflow when the site lives under a sub-path.
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const nav = [
   { id: "experience", label: "Experience" },
@@ -80,18 +76,6 @@ export default function Home() {
                 <MailIcon />
                 Get in touch
               </a>
-
-              {profile.resume && (
-                <a
-                  href={`${basePath}${profile.resume}`}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
-                >
-                  <DocumentIcon />
-                  Resume
-                </a>
-              )}
 
               {/* There are two GitHub accounts, so each button carries its
                   username — a pair of bare icons would be ambiguous. */}

@@ -7,9 +7,6 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/$/, "");
 
-/** Sub-path the site is served from ("" at a domain root). */
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 /**
  * Scheme + host only. `metadataBase` has to stay at the origin: Next already
  * prefixes metadata images with basePath, so a metadataBase that also carried

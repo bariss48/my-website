@@ -29,9 +29,6 @@ export const profile = {
   ],
 
   linkedin: "https://linkedin.com/in/berkbariskara",
-
-  // Put your CV PDF at `public/resume.pdf`, or set this to "" to hide the button.
-  resume: "/resume.pdf",
 };
 
 /* ---------------------------------------------------------------------------

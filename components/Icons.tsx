@@ -46,24 +46,6 @@ export function MailIcon({ className = "" }: IconProps) {
   );
 }
 
-export function DocumentIcon({ className = "" }: IconProps) {
-  return (
-    <svg
-      className={`${base} ${className}`}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8Z" />
-      <path d="M14 2.5V8h5.5M8.5 13h7M8.5 17h4.5" />
-    </svg>
-  );
-}
-
 export function ArrowUpRightIcon({ className = "" }: IconProps) {
   return (
     <svg

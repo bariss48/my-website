@@ -28,10 +28,8 @@ straight away. It holds:
 Nothing else needs to change. Add or delete as many entries as you like; the
 layout adapts.
 
-### Two small extras
+### One small extra
 
-- **Résumé button** — drop your PDF at `public/resume.pdf`. To hide the button
-  instead, set `resume: ""` in `profile`.
 - **"Open to new opportunities" badge** — set `available: false` in `profile` to
   hide it.
 
