@@ -36,7 +36,12 @@ jobs:
           # so this keeps working if the repository is ever renamed.
           NEXT_PUBLIC_BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '' || format('/{0}', github.event.repository.name) }}
 
+      # `enablement` turns Pages on via the API, so the repo does not have to
+      # be configured by hand first. It needs the `pages: write` permission
+      # granted above, and a public repo (or a plan that includes Pages).
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
