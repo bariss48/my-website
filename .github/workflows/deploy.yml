@@ -29,12 +29,23 @@ jobs:
 
       - run: npm ci
 
+      # A project repo is served from "/<repo>"; a <user>.github.io repo from
+      # the root. Working both out here means renaming the repo needs no edit.
+      - name: Work out the published URL
+        run: |
+          owner="${{ github.repository_owner }}"
+          owner="${owner,,}"                       # github.io hosts are lowercase
+          repo="${{ github.event.repository.name }}"
+          if [[ "${repo,,}" == *.github.io ]]; then
+            base_path=""
+          else
+            base_path="/$repo"
+          fi
+          echo "NEXT_PUBLIC_BASE_PATH=$base_path" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SITE_URL=https://$owner.github.io$base_path" >> "$GITHUB_ENV"
+
       - name: Build static site
         run: npm run build
-        env:
-          # "/my-website" for a project repo; empty for a <user>.github.io repo,
-          # so this keeps working if the repository is ever renamed.
-          NEXT_PUBLIC_BASE_PATH: ${{ endsWith(github.event.repository.name, '.github.io') && '' || format('/{0}', github.event.repository.name) }}
 
       # `enablement` turns Pages on via the API, so the repo does not have to
       # be configured by hand first. It needs the `pages: write` permission
