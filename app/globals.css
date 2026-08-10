@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by a `.dark` class on <html> (set in layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Colour tokens. Light is the base; dark only redefines the values.
+   -------------------------------------------------------------------------*/
+:root {
+  --bg: #eeeeea;
+  --surface: #fafaf8;
+  --text: #18181b;
+  --muted: #6a6a73;
+  --faint: #95959d;
+  --border: #dcdcd6;
+  --accent: #4f46e5;
+  --accent-soft: #eef2ff;
+  --ring: rgb(79 70 229 / 0.35);
+}
+
+.dark {
+  --bg: #0b0b0f;
+  --surface: #121217;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --border: #26262c;
+  --accent: #a5b4fc;
+  --accent-soft: #1c1c33;
+  --ring: rgb(165 180 252 / 0.35);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored sections clear of the sticky header. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--surface);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal. Elements start hidden and are unhidden by <Reveal>.
+   `no-js` / reduced-motion users get the content immediately.
+   -------------------------------------------------------------------------*/
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
