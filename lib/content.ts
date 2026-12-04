@@ -135,6 +135,10 @@ export type Education = {
   location?: string;
   /** Optional: GPA, honours, thesis, relevant coursework. */
   details?: string[];
+  /** Optional: the thesis's catalogue record, shown as a labelled list. */
+  thesisRecord?: { label: string; value: string }[];
+  /** Optional: the thesis, publications — anything worth linking out to. */
+  links?: { label: string; url: string }[];
 };
 
 export const education: Education[] = [
@@ -148,6 +152,28 @@ export const education: Education[] = [
       "Focused on data mining, software architecture, distributed systems and high-performance web technologies.",
       "Thesis supervised by Prof. Dr. Serdar İplikçi: a cloud-native platform for big data mining, optimizing Association Rule Mining with distributed computing and asynchronous frameworks.",
       "Graduation GPA: 3.54 / 4.00",
+    ],
+    // From the YÖK National Thesis Center record.
+    thesisRecord: [
+      { label: "Author", value: "Berk Barış Kara" },
+      { label: "Year", value: "2026" },
+      { label: "Type", value: "Master's thesis" },
+      { label: "Language", value: "Turkish" },
+      { label: "Subject", value: "Computer Engineering and Computer Science and Control" },
+      {
+        label: "Institution",
+        value:
+          "Pamukkale University / Graduate School of Natural and Applied Sciences / Department of Computer Engineering",
+      },
+      { label: "Supervisor", value: "Prof. Dr. Serdar İplikçi" },
+    ],
+    links: [
+      {
+        // ⚠️ Same session-bound YÖK link as in the experience section: opened
+        // from outside YÖK's site it shows "Sonuç bulunamadı".
+        label: "Read the thesis",
+        url: "https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=5T1_CZ5-UGb9QCmoURec4HM4hXW5rmDi1GDUWasRGwu4CMFZVjXL5eNiNzKM0dPp",
+      },
     ],
   },
   {
@@ -271,12 +297,111 @@ export const references: Reference[] = [
   { name: "Burak Sercan Önal", title: "Test & Senior Engineer", company: "Trendyol" },
   { name: "Doğukan Berat Karataş", title: "Senior Software Engineer", company: "Cubicl & Monkedo" },
   { name: "Alperen Özdemir", title: "Senior Software Engineer", company: "Invent AI" },
-  { name: "Zehra Demirhan", title: "Software Engineer", company: "Cherry" },
   { name: "Alhassan Al-Badri", title: "Software Engineer", company: "Radity" },
   { name: "Erkan Pulat", title: "Software Engineer" },
 ];
 
 export const referencesNote = "Contact details available on request.";
+
+/* ---------------------------------------------------------------------------
+ *  RECOMMENDATIONS — received on LinkedIn, newest first
+ *
+ *  LinkedIn has no embed or API for recommendations, so they are copied here
+ *  by hand. Keep each text word for word: they are other people's words.
+ *  Profile photos are deliberately not copied — the cards show initials.
+ *  The "View on LinkedIn" link lets visitors check them at the source.
+ * -------------------------------------------------------------------------*/
+
+export type Recommendation = {
+  name: string;
+  /** Their LinkedIn headline, shortened where it ran long. */
+  headline: string;
+  /** How you worked together, in LinkedIn's wording. */
+  relationship: string;
+  /** The date LinkedIn shows on the recommendation, as YYYY-MM-DD. */
+  date: string;
+  /** One string per paragraph. */
+  text: string[];
+};
+
+export const recommendations: Recommendation[] = [
+  {
+    name: "Gürcan Ünsal",
+    headline: "Software Engineer",
+    relationship: "Gürcan reported directly to Barış",
+    date: "2026-10-19",
+    text: [
+      "Barış is the kind of mentor every intern hopes for. At Monkedo, he was always available to help, gave honest and constructive feedback, and encouraged me to think independently. Thanks to him, I gained both technical skills and confidence in my own abilities. He would be a valuable asset to any team.",
+    ],
+  },
+  {
+    name: "Mert Fazla",
+    headline: "Full-Stack Software Engineer at EPROM Software and Automation",
+    relationship: "Mert reported directly to Barış",
+    date: "2026-10-18",
+    text: [
+      "During my internship at Monkedo, Barış was the person I could always count on. Whenever I got stuck, he guided me toward the solution instead of just handing it to me, which helped me become a better problem solver. He is technically strong, calm under pressure, and a great communicator. I recommend him without hesitation.",
+    ],
+  },
+  {
+    name: "Deniz Tuna Onguner",
+    headline:
+      "Computer Engineering Graduate from Bilkent University | Junior Software Engineer at Ziraat Teknoloji",
+    relationship: "Deniz Tuna reported directly to Barış",
+    date: "2026-10-18",
+    text: [
+      "I completed my internship at Monkedo under Barış’s mentorship, and I couldn’t have asked for a better guide. He combines strong technical skills in full-stack development with genuine patience and kindness. He made learning enjoyable and helped me build a solid foundation for my career. I highly recommend him.",
+    ],
+  },
+  {
+    name: "Pınar Ersüren",
+    headline: "Mobile App Developer | M.Sc. in Artificial Intelligence and Robotics",
+    relationship: "Pınar reported directly to Barış",
+    date: "2026-10-18",
+    text: [
+      "Barış was my mentor during my internship at Monkedo, and I learned a great deal from him. He has a deep understanding of backend development and a talent for breaking complex topics into simple, understandable pieces. He never made me feel hesitant to ask questions. Any team would benefit from his knowledge and leadership.",
+    ],
+  },
+  {
+    name: "Mustafa Esat Çaldır",
+    headline: "Full-stack web developer, Karabük University graduate",
+    relationship: "Mustafa Esat reported directly to Barış",
+    date: "2026-10-06",
+    text: [
+      "I was fortunate to work under the supervision of Barış at Monkedo. He was incredibly patient in guiding and teaching me everything he knew. In just two months, I learned a great deal from him. He was always available whenever I needed help, and he went beyond professional support by also offering valuable career advice. Wherever my career takes me next, I will always be grateful for his dedication to my growth.",
+    ],
+  },
+  {
+    name: "Alhassan Al-Badri",
+    headline: "Software Engineer @ Cherry | CS Graduate @ Bilkent University",
+    relationship: "Alhassan worked with Barış on the same team",
+    date: "2026-08-10",
+    text: [
+      "I had the pleasure of working with Barış for over a year. He was a supportive and collaborative teammate, always approachable and easy to work with. I appreciated the positive attitude he brought to the team and enjoyed working together throughout our time at the company.",
+      "I especially valued his ability to bring alternative perspectives to problems and implementations, which often led to productive technical discussions. Wishing him continued success in what comes next, I bet bright things follow!",
+    ],
+  },
+  {
+    name: "Erkan Pulat",
+    headline: "Software Engineer",
+    relationship: "Erkan worked with Barış on the same team",
+    date: "2026-08-07",
+    text: [
+      "I worked closely with Barış for nearly two years, and during that time I had the chance to witness his steady and impressive growth firsthand. He continuously builds on a strong technical foundation, works comfortably with a wide range of technologies, adapts quickly to new tools and environments, and is highly capable when it comes to solving complex problems.",
+      "What truly sets Barış apart is that he does not look at a project only from a developer’s perspective. When evaluating technical decisions, he also considers the product as a whole, the user experience, business goals, priorities, and long-term impact. I have seen him approach many situations not only by asking, “How do we build this?” but also, “Why are we building this, is this the right decision, and can we do it better?” Alongside his technical strength, he has a strong product and management mindset. He pays close attention to detail, holds himself to high standards, and genuinely cares about the quality of the final result.",
+      "I believe any company that brings Barış onto its team will gain far more than a strong and versatile software engineer. They will gain someone who can contribute to the product and the business as a whole, take ownership when needed, and raise the overall level of the team around him. With his technical ability, vision, and work ethic, I am confident that he can make a meaningful impact very quickly. I have no doubt that much greater responsibilities and achievements lie ahead for him. I recommend Barış without hesitation.",
+    ],
+  },
+  {
+    name: "Doğukan Berat Karataş",
+    headline: "Software Engineer | Angular",
+    relationship: "Doğukan Berat managed Barış directly",
+    date: "2024-11-26",
+    text: [
+      "He is a skilled programmer with a very good ability to solve complex problems through coding and research. His dedication and technical expertise make him a effective team player. I truly appreciate his contributions and am confident he will achieve great success in his career journey.",
+    ],
+  },
+];
 
 /* ---------------------------------------------------------------------------
  *  PROJECTS — optional. The section hides itself while this array is empty.

@@ -15,16 +15,21 @@ import {
   profile,
   projects,
   quotes,
+  recommendations,
   references,
   referencesNote,
   skills,
 } from "@/lib/content";
 
+// Recommendations share the References section: a nav item of their own would
+// no longer fit in the header at tablet widths.
+const hasReferences = references.length > 0 || recommendations.length > 0;
+
 const nav = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
-  ...(references.length > 0 ? [{ id: "references", label: "References" }] : []),
+  ...(hasReferences ? [{ id: "references", label: "References" }] : []),
   { id: "hobbies", label: "Hobbies" },
   ...(projects.length > 0 ? [{ id: "projects", label: "Projects" }] : []),
 ];
@@ -134,6 +139,11 @@ export default function Home() {
               period: school.period,
               location: school.location,
               points: school.details,
+              record: school.thesisRecord && {
+                title: "Thesis record",
+                fields: school.thesisRecord,
+              },
+              links: school.links,
             }))}
           />
         </Section>
@@ -162,8 +172,51 @@ export default function Home() {
         </Section>
 
         {/* ---------------------------------------------------- references */}
-        {references.length > 0 && (
+        {hasReferences && (
           <Section id="references" index="04" title="References">
+            {recommendations.length > 0 && (
+              <>
+                <Reveal>
+                  <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-mono text-xs tracking-wider text-faint uppercase">
+                      Recommendations on LinkedIn
+                    </h3>
+                    {profile.linkedin && (
+                      <a
+                        href={`${profile.linkedin.replace(/\/$/, "")}/details/recommendations/`}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex items-center gap-1 text-xs text-muted underline decoration-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                      >
+                        View on LinkedIn
+                        <ArrowUpRightIcon className="size-3" />
+                      </a>
+                    )}
+                  </div>
+                </Reveal>
+
+                {/* Columns rather than a grid: the texts differ a lot in
+                    length, and a grid would leave tall gaps beside short cards. */}
+                <ul className="gap-4 sm:columns-2">
+                  {recommendations.map((rec, i) => (
+                    <li key={rec.name} className="mb-4 break-inside-avoid">
+                      <Reveal delay={Math.min(i, 3) * 60}>
+                        <RecommendationCard rec={rec} />
+                      </Reveal>
+                    </li>
+                  ))}
+                </ul>
+
+                {references.length > 0 && (
+                  <Reveal>
+                    <h3 className="mt-10 mb-5 font-mono text-xs tracking-wider text-faint uppercase">
+                      Reference contacts
+                    </h3>
+                  </Reveal>
+                )}
+              </>
+            )}
+
             <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
               {references.map((person, i) => (
                 <li key={person.name}>
@@ -302,6 +355,59 @@ export default function Home() {
         </div>
       </footer>
     </>
+  );
+}
+
+const recommendationDate = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function RecommendationCard({
+  rec,
+}: {
+  rec: (typeof recommendations)[number];
+}) {
+  // First letter of the first and last name: "Gürcan Ünsal" → "GÜ".
+  const words = rec.name.split(/\s+/);
+  const initials = (words[0][0] + (words.length > 1 ? words.at(-1)![0] : ""))
+    .toLocaleUpperCase("tr");
+
+  return (
+    <figure className="rounded-xl border border-border bg-surface p-5">
+      <blockquote className="space-y-3 text-sm leading-relaxed text-pretty">
+        {rec.text.map((paragraph, i) => (
+          <p key={i}>
+            {i === 0 && <>&ldquo;</>}
+            {paragraph}
+            {i === rec.text.length - 1 && <>&rdquo;</>}
+          </p>
+        ))}
+      </blockquote>
+      <figcaption className="mt-4 flex items-start gap-3 border-t border-border pt-4">
+        <span
+          aria-hidden="true"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft font-mono text-[11px] font-medium text-accent"
+        >
+          {initials}
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-medium tracking-tight">{rec.name}</p>
+          <p className="mt-0.5 text-xs leading-snug text-muted">
+            {rec.headline}
+          </p>
+          <p className="mt-1.5 text-[11px] leading-snug text-faint">
+            <time dateTime={rec.date} className="font-mono">
+              {recommendationDate.format(new Date(rec.date))}
+            </time>
+            <span className="mx-1.5 text-border">·</span>
+            {rec.relationship}
+          </p>
+        </div>
+      </figcaption>
+    </figure>
   );
 }
 

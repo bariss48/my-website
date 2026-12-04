@@ -12,6 +12,8 @@ export type TimelineItem = {
   points?: string[];
   /** Publications, papers, demos — anything worth linking out to. */
   links?: { label: string; url: string }[];
+  /** A titled list of label/value pairs, e.g. a thesis's catalogue record. */
+  record?: { title: string; fields: { label: string; value: string }[] };
   tags?: string[];
 };
 
@@ -93,6 +95,22 @@ export default function Timeline({ items }: { items: TimelineItem[] }) {
                   </li>
                 ))}
               </ul>
+            )}
+
+            {item.record && item.record.fields.length > 0 && (
+              <div className="mt-4 rounded-lg border border-border bg-bg p-4">
+                <p className="font-mono text-[11px] tracking-wider text-faint uppercase">
+                  {item.record.title}
+                </p>
+                <dl className="mt-3 grid gap-y-2.5 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-6 sm:gap-y-1.5">
+                  {item.record.fields.map((field) => (
+                    <div key={field.label} className="sm:contents">
+                      <dt className="text-faint">{field.label}</dt>
+                      <dd className="leading-relaxed text-muted">{field.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             )}
 
             {item.links && item.links.length > 0 && (
