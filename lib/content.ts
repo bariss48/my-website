@@ -13,7 +13,7 @@ export const profile = {
   // One or two sentences. Who you are and what you build.
   bio: "Software engineer with 6+ years of building products end to end from distributed, queue-driven backends to the interfaces on top of them. I have shipped 50+ third-party integrations, led code reviews for a small team, and architected a cloud-native big data platform for my master's thesis.",
 
-  location: "Denizli, Türkiye",
+  location: "Muğla, Türkiye",
 
   // Set to false to hide the green "Available for work" badge.
   available: true,
@@ -159,7 +159,10 @@ export const education: Education[] = [
       { label: "Year", value: "2026" },
       { label: "Type", value: "Master's thesis" },
       { label: "Language", value: "Turkish" },
-      { label: "Subject", value: "Computer Engineering and Computer Science and Control" },
+      {
+        label: "Subject",
+        value: "Computer Engineering and Computer Science and Control",
+      },
       {
         label: "Institution",
         value:
@@ -290,13 +293,29 @@ export type Reference = {
 };
 
 export const references: Reference[] = [
-  { name: "Serdar İplikçi", title: "Professor, Faculty of Engineering", company: "Pamukkale University" },
+  {
+    name: "Serdar İplikçi",
+    title: "Professor, Faculty of Engineering",
+    company: "Pamukkale University",
+  },
   { name: "Bedirhan Urgun", title: "Computer Scientist, Software Security" },
   { name: "Oğulcan Gürçağlar", title: "Co-Founder", company: "CodeThreat" },
   { name: "Serhan Öztuna", title: "Founder", company: "CodeThreat" },
-  { name: "Burak Sercan Önal", title: "Test & Senior Engineer", company: "Trendyol" },
-  { name: "Doğukan Berat Karataş", title: "Senior Software Engineer", company: "Cubicl & Monkedo" },
-  { name: "Alperen Özdemir", title: "Senior Software Engineer", company: "Invent AI" },
+  {
+    name: "Burak Sercan Önal",
+    title: "Test & Senior Engineer",
+    company: "Trendyol",
+  },
+  {
+    name: "Doğukan Berat Karataş",
+    title: "Senior Software Engineer",
+    company: "Cubicl & Monkedo",
+  },
+  {
+    name: "Alperen Özdemir",
+    title: "Senior Software Engineer",
+    company: "Invent AI",
+  },
   { name: "Alhassan Al-Badri", title: "Software Engineer", company: "Radity" },
   { name: "Erkan Pulat", title: "Software Engineer" },
 ];
@@ -355,7 +374,8 @@ export const recommendations: Recommendation[] = [
   },
   {
     name: "Pınar Ersüren",
-    headline: "Mobile App Developer | M.Sc. in Artificial Intelligence and Robotics",
+    headline:
+      "Mobile App Developer | M.Sc. in Artificial Intelligence and Robotics",
     relationship: "Pınar reported directly to Barış",
     date: "2026-10-18",
     text: [
